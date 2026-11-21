@@ -201,6 +201,9 @@ class Pack:
         lemma_key = key_of(lemma)
         if not form_key or form_key == lemma_key:
             return
+        # A click selects one word: "der freie", "am freiesten" can never be looked up.
+        if " " in form_key and " " not in lemma_key:
+            return
         clean = " ".join(tag for tag in tags if tag not in SKIP_FORM_TAGS and tag != "form-of")
         self.db.execute("INSERT INTO form VALUES(?,?,?,?)", (form_key, lemma_key, pos, clean or None))
         self.stats["forms"] += 1
