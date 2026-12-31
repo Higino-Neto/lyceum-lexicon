@@ -16,6 +16,18 @@ GitHub Release of this repository and opens it read-only, offline.
 
 Languages: English, Portuguese, Spanish, French, German.
 
+### Definitions
+
+The packs define in English. `build_definitions.py` adds, for readers of the language
+itself, definitions from its own Wiktionary (Portuguese for now): `def`, `form` and
+`meta` in one SQLite file, published in the `definitions-1` release.
+
+```bash
+curl -L -o build/pt-extract.jsonl.gz https://kaikki.org/dictionary/downloads/pt/pt-extract.jsonl.gz
+python3 -I build_definitions.py --raw build/pt-extract.jsonl.gz --lang pt \
+  --out build/definitions --version 2026.12.30
+```
+
 ## Build
 
 ```bash
